@@ -17,3 +17,18 @@ gdrive:
 #   description: GitHub MCP server
 #   endpoint: http://github-mcp:8080/mcp
 #   auth_provider: github
+
+# Example: Floo (remote Streamable HTTP MCP server; 40 tools for building and
+# running production web apps: hosting, Postgres, auth, scheduled jobs and
+# storage). Uncomment to front it with this gateway. Floo authenticates with
+# a Floo API key, so the MCP client must send it on every request as
+# "Authorization: Bearer <FLOO_KEY>" and the gateway forwards that header
+# upstream. Do not set auth_provider here: forwarded_headers cannot include
+# Authorization when an auth_provider is configured. Docs:
+# https://getfloo.com/docs/guides/mcp
+# floo:
+#   name: floo
+#   description: Floo - build and run production web apps with your agent
+#   endpoint: https://api.getfloo.com/mcp
+#   forwarded_headers:
+#     - Authorization
