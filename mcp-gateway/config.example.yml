@@ -215,6 +215,20 @@ mcp_servers:
     #       window: '5m'
     #       limit: 5
 
+  # Example: Floo, a remote Streamable HTTP MCP server (40 tools for building
+  # and running production web apps: hosting, Postgres, auth, scheduled jobs
+  # and storage). Uncomment to front it with this gateway. The MCP client
+  # sends its Floo API key as "Authorization: Bearer <FLOO_KEY>" and the
+  # gateway forwards that header upstream; leave auth_provider unset, since
+  # forwarded_headers cannot include Authorization when one is configured.
+  # Docs: https://getfloo.com/docs/guides/mcp
+  # floo:
+  #   name: 'Floo MCP Server'
+  #   description: 'Build and run production web apps with your agent: hosting, Postgres, auth, scheduled jobs and storage'
+  #   endpoint: https://api.getfloo.com/mcp
+  #   forwarded_headers:
+  #     - Authorization
+
 # Rate limiting configuration.
 # When disabled (or absent), no rate limiting is applied.
 # rate_limiting:
